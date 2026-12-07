@@ -11,42 +11,28 @@
       "name": "FRSEXITE Portfolio",
       "url": "https://frsexite.web.id",
       "category": "Core Web",
-      "description": "Interactive dark neon portfolio & ecosystem hub for Nakubima Arbiansyah."
+      "description": "Interactive dark neon portfolio & ecosystem hub."
     },
     {
       "id": "luminous-foto",
       "name": "Luminous Foto Studio",
       "url": "https://luminousfoto.web.id",
       "category": "Studio Platform",
-      "description": "Photography & videography studio web platform, booking, invoicing & client portal."
+      "description": "Photography & videography studio web platform, booking & client portal."
     },
     {
       "id": "xitelabs-saas",
       "name": "XiteLabs SaaS",
       "url": "https://xitelabs.web.id",
       "category": "SaaS Platform",
-      "description": "Multi-tenant Google Drive photo selection gallery platform for photographers."
-    },
-    {
-      "id": "savex-admin",
-      "name": "SaveX Backend & Admin",
-      "url": "https://savex.xitelabs.web.id",
-      "category": "FinTech Backend",
-      "description": "Couple sync backend & web admin dashboard for SaveX Android application."
-    },
-    {
-      "id": "sasave-api",
-      "name": "SaSave API Server",
-      "url": "https://sasave.luminousfoto.web.id",
-      "category": "FinTech Backend",
-      "description": "PHP/MySQL REST API server for SaSave private personal & couple finance app."
+      "description": "Multi-tenant client photo selection gallery platform."
     },
     {
       "id": "github-profile",
-      "name": "GitHub Profile (Frse-Xite)",
+      "name": "Developer Hub",
       "url": "https://github.com/Frse-Xite",
       "category": "Developer Hub",
-      "description": "Primary GitHub developer profile & open-source release hub."
+      "description": "Primary developer profile & open-source release hub."
     }
   ]
 }

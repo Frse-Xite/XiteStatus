@@ -135,7 +135,6 @@ function getFilteredServices() {
     const qOk =
       !q ||
       svc.name.toLowerCase().includes(q) ||
-      svc.url.toLowerCase().includes(q) ||
       svc.category.toLowerCase().includes(q);
     return catOk && qOk;
   });
@@ -178,7 +177,7 @@ function renderServices() {
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
-            <span>${escapeHtml(svc.url.replace(/^https?:\/\//, ''))}</span>
+            <span>HTTPS / Protected Endpoint</span>
           </div>
         </div>
         <span class="status-badge status-badge--${escapeHtml(svc.current.status)}">${escapeHtml(statusLabel(svc.current.status))}</span>
@@ -322,8 +321,7 @@ function renderIncidents() {
 function openServiceModal(svc) {
   els.modalCategory.textContent = svc.category;
   els.modalTitle.textContent = svc.name;
-  els.modalUrl.textContent = svc.url;
-  els.modalUrl.href = svc.url;
+  els.modalUrl.textContent = svc.current.https ? 'Protected Endpoint (HTTPS / TLS)' : 'Protected Endpoint';
   els.modalDesc.textContent = svc.description;
   els.modalStatus.textContent = statusLabel(svc.current.status);
   els.modalUptime.textContent = `${svc.stats.uptimePct}%`;

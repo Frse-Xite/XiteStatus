@@ -2,43 +2,42 @@
   "brand": "XITESTATUS",
   "ecosystem": "FRSEXITE // NAKUMA DIGITAL STUDIO",
   "timezone": "Asia/Jakarta",
-  "updatedAt": "2026-12-07T09:34:32.474Z",
+  "updatedAt": "2026-12-07T09:45:39.395Z",
   "summary": {
-    "overallStatus": "outage",
-    "totalServices": 6,
+    "overallStatus": "operational",
+    "totalServices": 4,
     "operationalCount": 4,
-    "degradedCount": 1,
-    "outageCount": 1,
-    "avgUptimePct": 83.33,
-    "avgLatencyMs": 328
+    "degradedCount": 0,
+    "outageCount": 0,
+    "avgUptimePct": 100,
+    "avgLatencyMs": 401
   },
   "services": [
     {
       "id": "frsexite-portfolio",
       "name": "FRSEXITE Portfolio",
-      "url": "https://frsexite.web.id",
       "category": "Core Web",
-      "description": "Interactive dark neon portfolio & ecosystem hub for Nakubima Arbiansyah.",
+      "description": "Interactive dark neon portfolio & ecosystem hub.",
       "current": {
-        "checkedAt": "2026-12-07T09:34:31.883Z",
+        "checkedAt": "2026-12-07T09:45:38.708Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 434,
+        "latencyMs": 553,
         "https": true,
         "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 434,
-        "minLatencyMs": 434,
-        "maxLatencyMs": 434
+        "avgLatencyMs": 553,
+        "minLatencyMs": 553,
+        "maxLatencyMs": 553
       },
       "history": [
         {
-          "checkedAt": "2026-12-07T09:34:31.883Z",
+          "checkedAt": "2026-12-07T09:45:38.708Z",
           "status": "operational",
           "httpCode": 200,
-          "latencyMs": 434,
+          "latencyMs": 553,
           "https": true,
           "note": "OK"
         }
@@ -47,29 +46,28 @@
     {
       "id": "luminous-foto",
       "name": "Luminous Foto Studio",
-      "url": "https://luminousfoto.web.id",
       "category": "Studio Platform",
-      "description": "Photography & videography studio web platform, booking, invoicing & client portal.",
+      "description": "Photography & videography studio web platform, booking & client portal.",
       "current": {
-        "checkedAt": "2026-12-07T09:34:31.917Z",
+        "checkedAt": "2026-12-07T09:45:38.738Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 147,
+        "latencyMs": 140,
         "https": true,
         "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 147,
-        "minLatencyMs": 147,
-        "maxLatencyMs": 147
+        "avgLatencyMs": 140,
+        "minLatencyMs": 140,
+        "maxLatencyMs": 140
       },
       "history": [
         {
-          "checkedAt": "2026-12-07T09:34:31.917Z",
+          "checkedAt": "2026-12-07T09:45:38.738Z",
           "status": "operational",
           "httpCode": 200,
-          "latencyMs": 147,
+          "latencyMs": 140,
           "https": true,
           "note": "OK"
         }
@@ -78,122 +76,58 @@
     {
       "id": "xitelabs-saas",
       "name": "XiteLabs SaaS",
-      "url": "https://xitelabs.web.id",
       "category": "SaaS Platform",
-      "description": "Multi-tenant Google Drive photo selection gallery platform for photographers.",
+      "description": "Multi-tenant client photo selection gallery platform.",
       "current": {
-        "checkedAt": "2026-12-07T09:34:31.918Z",
+        "checkedAt": "2026-12-07T09:45:38.739Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 369,
+        "latencyMs": 255,
         "https": true,
         "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 369,
-        "minLatencyMs": 369,
-        "maxLatencyMs": 369
+        "avgLatencyMs": 255,
+        "minLatencyMs": 255,
+        "maxLatencyMs": 255
       },
       "history": [
         {
-          "checkedAt": "2026-12-07T09:34:31.918Z",
+          "checkedAt": "2026-12-07T09:45:38.739Z",
           "status": "operational",
           "httpCode": 200,
-          "latencyMs": 369,
+          "latencyMs": 255,
           "https": true,
           "note": "OK"
         }
       ]
     },
     {
-      "id": "savex-admin",
-      "name": "SaveX Backend & Admin",
-      "url": "https://savex.xitelabs.web.id",
-      "category": "FinTech Backend",
-      "description": "Couple sync backend & web admin dashboard for SaveX Android application.",
-      "current": {
-        "checkedAt": "2026-12-07T09:34:31.918Z",
-        "status": "outage",
-        "httpCode": 0,
-        "latencyMs": 117,
-        "https": true,
-        "note": "ENOTFOUND"
-      },
-      "stats": {
-        "uptimePct": 0,
-        "avgLatencyMs": 117,
-        "minLatencyMs": 117,
-        "maxLatencyMs": 117
-      },
-      "history": [
-        {
-          "checkedAt": "2026-12-07T09:34:31.918Z",
-          "status": "outage",
-          "httpCode": 0,
-          "latencyMs": 117,
-          "https": true,
-          "note": "ENOTFOUND"
-        }
-      ]
-    },
-    {
-      "id": "sasave-api",
-      "name": "SaSave API Server",
-      "url": "https://sasave.luminousfoto.web.id",
-      "category": "FinTech Backend",
-      "description": "PHP/MySQL REST API server for SaSave private personal & couple finance app.",
-      "current": {
-        "checkedAt": "2026-12-07T09:34:31.919Z",
-        "status": "degraded",
-        "httpCode": 403,
-        "latencyMs": 344,
-        "https": true,
-        "note": "Client response HTTP 403"
-      },
-      "stats": {
-        "uptimePct": 100,
-        "avgLatencyMs": 344,
-        "minLatencyMs": 344,
-        "maxLatencyMs": 344
-      },
-      "history": [
-        {
-          "checkedAt": "2026-12-07T09:34:31.919Z",
-          "status": "degraded",
-          "httpCode": 403,
-          "latencyMs": 344,
-          "https": true,
-          "note": "Client response HTTP 403"
-        }
-      ]
-    },
-    {
       "id": "github-profile",
-      "name": "GitHub Profile (Frse-Xite)",
-      "url": "https://github.com/Frse-Xite",
+      "name": "Developer Hub",
       "category": "Developer Hub",
-      "description": "Primary GitHub developer profile & open-source release hub.",
+      "description": "Primary developer profile & open-source release hub.",
       "current": {
-        "checkedAt": "2026-12-07T09:34:31.920Z",
+        "checkedAt": "2026-12-07T09:45:38.740Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 554,
+        "latencyMs": 655,
         "https": true,
         "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 554,
-        "minLatencyMs": 554,
-        "maxLatencyMs": 554
+        "avgLatencyMs": 655,
+        "minLatencyMs": 655,
+        "maxLatencyMs": 655
       },
       "history": [
         {
-          "checkedAt": "2026-12-07T09:34:31.920Z",
+          "checkedAt": "2026-12-07T09:45:38.740Z",
           "status": "operational",
           "httpCode": 200,
-          "latencyMs": 554,
+          "latencyMs": 655,
           "https": true,
           "note": "OK"
         }

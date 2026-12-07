@@ -9,6 +9,9 @@ const CONFIG_PATH = resolve(ROOT, 'config/services.json');
 const DATA_PATH = resolve(ROOT, 'data/status.json');
 
 const config = JSON.parse(await readFile(CONFIG_PATH, 'utf8'));
+const servicesList = process.env.MONITOR_SERVICES_JSON
+  ? JSON.parse(process.env.MONITOR_SERVICES_JSON)
+  : config.services;
 const HISTORY_LIMIT = config.historyLimit ?? 90;
 const DEGRADED_MS = config.degradedThresholdMs ?? 1800;
 const TIMEOUT_MS = config.timeoutMs ?? 10000;
@@ -143,14 +146,14 @@ function computeStats(history) {
 }
 
 const prev = await loadPreviousData();
-const results = await Promise.all(config.services.map((svc) => pingService(svc)));
+const results = await Promise.all(servicesList.map((svc) => pingService(svc)));
 
 const incidents = [...prev.incidents];
 const transitions = [];
 const servicesOutput = [];
 
-for (let i = 0; i < config.services.length; i++) {
-  const svc = config.services[i];
+for (let i = 0; i < servicesList.length; i++) {
+  const svc = servicesList[i];
   const check = results[i];
   const prevSvc = prev.services[svc.id];
   const prevHistory = Array.isArray(prevSvc?.history) ? prevSvc.history : [];
@@ -164,7 +167,6 @@ for (let i = 0; i < config.services.length; i++) {
       id: `${svc.id}-${Date.now()}`,
       serviceId: svc.id,
       serviceName: svc.name,
-      url: svc.url,
       previousStatus: prevStatus,
       newStatus: check.status,
       httpCode: check.httpCode,
@@ -175,7 +177,7 @@ for (let i = 0; i < config.services.length; i++) {
     incidents.unshift(incident);
     transitions.push({
       name: svc.name,
-      url: svc.url,
+      url: 'hidden',
       newStatus: check.status,
       httpCode: check.httpCode,
       latencyMs: check.latencyMs,
@@ -183,8 +185,11 @@ for (let i = 0; i < config.services.length; i++) {
     });
   }
 
+  // Strip raw URL from public telemetry output to prevent endpoint exposure
+  const { url: _hiddenUrl, ...publicServiceMeta } = svc;
+
   servicesOutput.push({
-    ...svc,
+    ...publicServiceMeta,
     current: check,
     stats,
     history

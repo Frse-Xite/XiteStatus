@@ -1,0 +1,11 @@
+{
+  "name": "xitestatus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "XiteStatus — Dark Neon Uptime & Ecosystem Monitor for FRSEXITE, Luminous Foto, XiteLabs, SaveX, and SaSave",
+  "scripts": {
+    "check": "node scripts/check-uptime.mjs",
+    "dev": "npx serve ."
+  }
+}

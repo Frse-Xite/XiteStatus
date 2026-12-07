@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060608" />
+  <meta name="description" content="XiteStatus — Real-time Dark Neon uptime and latency monitor for the FRSEXITE, Luminous Foto, XiteLabs, SaveX, and SaSave ecosystem." />
+  <title>XiteStatus — FRSEXITE Ecosystem Monitor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--volt" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--coral" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>XITE<span>STATUS</span></strong>
+          <small>FRSEXITE // ECOSYSTEM TELEMETRY</small>
+        </span>
+      </a>
+
+      <div class="topbar__actions">
+        <div class="countdown-pill" title="Auto-refresh interval">
+          <span class="pulse-dot" id="headerPulse"></span>
+          <span id="refreshCountdown">SYNC IN 60s</span>
+        </div>
+        <button type="button" class="btn btn--ghost" id="btnRefresh" aria-label="Refresh telemetry data">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+            <path d="M8 16H3v5"></path>
+          </svg>
+          <span>Refresh</span>
+        </button>
+        <button type="button" class="btn btn--volt" id="btnExport">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export JSON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-shell">
+    <!-- GLOBAL STATUS HERO -->
+    <section class="hero-card" id="heroBanner" data-status="operational">
+      <div class="hero-card__left">
+        <div class="status-ring" aria-hidden="true">
+          <span class="status-ring__wave"></span>
+          <span class="status-ring__core"></span>
+        </div>
+        <div>
+          <p class="eyebrow">GLOBAL SYSTEM STATUS</p>
+          <h1 id="overallTitle">LOADING TELEMETRY...</h1>
+          <p class="hero-card__meta" id="overallMeta">Fetching latest automated probe snapshot...</p>
+        </div>
+      </div>
+      <div class="hero-card__right">
+        <span class="hud-tag">WIB / UTC+7</span>
+        <span class="hud-tag" id="lastCheckedTag">LAST PROBE: --</span>
+      </div>
+    </section>
+
+    <!-- KPI METRICS ROW -->
+    <section class="kpi-grid" aria-label="System summary metrics">
+      <article class="kpi-card">
+        <div class="kpi-card__head">
+          <span>OPERATIONAL</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--volt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <div class="kpi-card__value" id="kpiOperational">-- / --</div>
+        <p class="kpi-card__sub">Active endpoints responding</p>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-card__head">
+          <span>OVERALL UPTIME</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div class="kpi-card__value" id="kpiUptime">--%</div>
+        <p class="kpi-card__sub">Rolling 90-probe average</p>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-card__head">
+          <span>AVG LATENCY</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="kpi-card__value" id="kpiLatency">-- ms</div>
+        <p class="kpi-card__sub">Mean HTTP response time</p>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-card__head">
+          <span>INCIDENTS LOGGED</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="kpi-card__value" id="kpiIncidents">0</div>
+        <p class="kpi-card__sub">Detected status transitions</p>
+      </article>
+    </section>
+
+    <!-- TOOLBAR: CATEGORY FILTER + SEARCH -->
+    <section class="toolbar" aria-label="Filter and search services">
+      <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Service categories"></div>
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Filter service or domain..." autocomplete="off" />
+      </div>
+    </section>
+
+    <!-- SERVICES LIST -->
+    <section class="section-block">
+      <div class="section-head">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--volt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+          </svg>
+          <span>Monitored Ecosystem Endpoints</span>
+        </h2>
+        <span class="section-hint">Click any service card to open deep telemetry</span>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- LATENCY CANVAS CHART + INCIDENT LOG -->
+    <section class="split-grid">
+      <article class="panel">
+        <div class="section-head">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Response Latency Comparison</span>
+          </h2>
+          <span class="hud-tag">MILLISECONDS</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="latencyChart" aria-label="Service response latency chart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="section-head">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Incident & State Timeline</span>
+          </h2>
+          <span class="hud-tag" id="incidentBadge">AUTO-LOG</span>
+        </div>
+        <div class="incident-list" id="incidentList"></div>
+      </article>
+    </section>
+
+    <!-- EMBED BADGE SNIPPET -->
+    <section class="panel embed-panel">
+      <div class="section-head">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>GitHub Profile Status Badge</span>
+        </h2>
+        <button type="button" class="btn btn--ghost btn--sm" id="btnCopyBadge">Copy Markdown</button>
+      </div>
+      <pre class="code-box"><code id="badgeSnippet">[![XiteStatus](https://img.shields.io/badge/XiteStatus-Ecosystem_Monitor-d8ff2e?style=for-the-badge&amp;logo=statuspage&amp;logoColor=060608&amp;labelColor=060608)](https://frse-xite.github.io/XiteStatus/)</code></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>XITESTATUS // FRSEXITE &amp; NAKUMA DIGITAL STUDIO</span>
+      <div class="footer__links">
+        <a href="https://frsexite.web.id" target="_blank" rel="noopener">Portfolio</a>
+        <a href="https://luminousfoto.web.id" target="_blank" rel="noopener">Luminous Foto</a>
+        <a href="https://xitelabs.web.id" target="_blank" rel="noopener">XiteLabs</a>
+        <a href="https://github.com/Frse-Xite" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG (Modern Web Guidance: closedby="any" + Safari fallback) -->
+  <dialog id="serviceModal" closedby="any" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <span class="hud-tag" id="modalCategory">CATEGORY</span>
+          <h3 id="modalTitle">Service Name</h3>
+          <a id="modalUrl" href="#" target="_blank" rel="noopener" class="modal-link">https://example.com</a>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn-icon" aria-label="Close service details">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <p class="modal-desc" id="modalDesc"></p>
+
+      <div class="modal-stats">
+        <div class="mini-stat">
+          <span>STATUS</span>
+          <strong id="modalStatus">--</strong>
+        </div>
+        <div class="mini-stat">
+          <span>UPTIME</span>
+          <strong id="modalUptime">--%</strong>
+        </div>
+        <div class="mini-stat">
+          <span>MIN / AVG / MAX</span>
+          <strong id="modalLatencyTriplet">--</strong>
+        </div>
+        <div class="mini-stat">
+          <span>HTTP CODE</span>
+          <strong id="modalHttp">--</strong>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>Recent Probe Logs</h4>
+        <div class="probe-table-wrap">
+          <table class="probe-table">
+            <thead>
+              <tr>
+                <th>Timestamp (WIB)</th>
+                <th>Status</th>
+                <th>HTTP</th>
+                <th>Latency</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="modalProbeRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FLOATING TOOLTIP FOR 90-TICK BARS -->
+  <div id="tickTooltip" class="tick-tooltip" role="tooltip" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

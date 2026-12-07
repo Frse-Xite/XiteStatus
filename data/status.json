@@ -2,15 +2,15 @@
   "brand": "XITESTATUS",
   "ecosystem": "FRSEXITE // NAKUMA DIGITAL STUDIO",
   "timezone": "Asia/Jakarta",
-  "updatedAt": "2026-12-07T09:45:39.395Z",
+  "updatedAt": "2026-12-07T23:24:02.064Z",
   "summary": {
-    "overallStatus": "operational",
+    "overallStatus": "outage",
     "totalServices": 4,
-    "operationalCount": 4,
-    "degradedCount": 0,
-    "outageCount": 0,
-    "avgUptimePct": 100,
-    "avgLatencyMs": 401
+    "operationalCount": 1,
+    "degradedCount": 1,
+    "outageCount": 2,
+    "avgUptimePct": 75,
+    "avgLatencyMs": 5946
   },
   "services": [
     {
@@ -19,18 +19,18 @@
       "category": "Core Web",
       "description": "Interactive dark neon portfolio & ecosystem hub.",
       "current": {
-        "checkedAt": "2026-12-07T09:45:38.708Z",
+        "checkedAt": "2026-12-07T23:23:52.010Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 553,
+        "latencyMs": 873,
         "https": true,
         "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 553,
+        "avgLatencyMs": 713,
         "minLatencyMs": 553,
-        "maxLatencyMs": 553
+        "maxLatencyMs": 873
       },
       "history": [
         {
@@ -38,6 +38,14 @@
           "status": "operational",
           "httpCode": 200,
           "latencyMs": 553,
+          "https": true,
+          "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-07T23:23:52.010Z",
+          "status": "operational",
+          "httpCode": 200,
+          "latencyMs": 873,
           "https": true,
           "note": "OK"
         }
@@ -49,18 +57,18 @@
       "category": "Studio Platform",
       "description": "Photography & videography studio web platform, booking & client portal.",
       "current": {
-        "checkedAt": "2026-12-07T09:45:38.738Z",
-        "status": "operational",
-        "httpCode": 200,
-        "latencyMs": 140,
+        "checkedAt": "2026-12-07T23:23:52.061Z",
+        "status": "outage",
+        "httpCode": 0,
+        "latencyMs": 10001,
         "https": true,
-        "note": "OK"
+        "note": "Request timeout (>10000ms)"
       },
       "stats": {
-        "uptimePct": 100,
-        "avgLatencyMs": 140,
+        "uptimePct": 50,
+        "avgLatencyMs": 5071,
         "minLatencyMs": 140,
-        "maxLatencyMs": 140
+        "maxLatencyMs": 10001
       },
       "history": [
         {
@@ -70,6 +78,14 @@
           "latencyMs": 140,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-07T23:23:52.061Z",
+          "status": "outage",
+          "httpCode": 0,
+          "latencyMs": 10001,
+          "https": true,
+          "note": "Request timeout (>10000ms)"
         }
       ]
     },
@@ -79,18 +95,18 @@
       "category": "SaaS Platform",
       "description": "Multi-tenant client photo selection gallery platform.",
       "current": {
-        "checkedAt": "2026-12-07T09:45:38.739Z",
-        "status": "operational",
-        "httpCode": 200,
-        "latencyMs": 255,
+        "checkedAt": "2026-12-07T23:23:52.062Z",
+        "status": "outage",
+        "httpCode": 0,
+        "latencyMs": 10001,
         "https": true,
-        "note": "OK"
+        "note": "Request timeout (>10000ms)"
       },
       "stats": {
-        "uptimePct": 100,
-        "avgLatencyMs": 255,
+        "uptimePct": 50,
+        "avgLatencyMs": 5128,
         "minLatencyMs": 255,
-        "maxLatencyMs": 255
+        "maxLatencyMs": 10001
       },
       "history": [
         {
@@ -100,6 +116,14 @@
           "latencyMs": 255,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-07T23:23:52.062Z",
+          "status": "outage",
+          "httpCode": 0,
+          "latencyMs": 10001,
+          "https": true,
+          "note": "Request timeout (>10000ms)"
         }
       ]
     },
@@ -109,18 +133,18 @@
       "category": "Developer Hub",
       "description": "Primary developer profile & open-source release hub.",
       "current": {
-        "checkedAt": "2026-12-07T09:45:38.740Z",
-        "status": "operational",
+        "checkedAt": "2026-12-07T23:23:52.063Z",
+        "status": "degraded",
         "httpCode": 200,
-        "latencyMs": 655,
+        "latencyMs": 2910,
         "https": true,
-        "note": "OK"
+        "note": "High latency (2910ms)"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 655,
+        "avgLatencyMs": 1783,
         "minLatencyMs": 655,
-        "maxLatencyMs": 655
+        "maxLatencyMs": 2910
       },
       "history": [
         {
@@ -130,9 +154,51 @@
           "latencyMs": 655,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-07T23:23:52.063Z",
+          "status": "degraded",
+          "httpCode": 200,
+          "latencyMs": 2910,
+          "https": true,
+          "note": "High latency (2910ms)"
         }
       ]
     }
   ],
-  "incidents": []
+  "incidents": [
+    {
+      "id": "github-profile-1796685842064",
+      "serviceId": "github-profile",
+      "serviceName": "Developer Hub",
+      "previousStatus": "operational",
+      "newStatus": "degraded",
+      "httpCode": 200,
+      "latencyMs": 2910,
+      "note": "High latency (2910ms)",
+      "timestamp": "2026-12-07T23:23:52.063Z"
+    },
+    {
+      "id": "xitelabs-saas-1796685842064",
+      "serviceId": "xitelabs-saas",
+      "serviceName": "XiteLabs SaaS",
+      "previousStatus": "operational",
+      "newStatus": "outage",
+      "httpCode": 0,
+      "latencyMs": 10001,
+      "note": "Request timeout (>10000ms)",
+      "timestamp": "2026-12-07T23:23:52.062Z"
+    },
+    {
+      "id": "luminous-foto-1796685842064",
+      "serviceId": "luminous-foto",
+      "serviceName": "Luminous Foto Studio",
+      "previousStatus": "operational",
+      "newStatus": "outage",
+      "httpCode": 0,
+      "latencyMs": 10001,
+      "note": "Request timeout (>10000ms)",
+      "timestamp": "2026-12-07T23:23:52.061Z"
+    }
+  ]
 }

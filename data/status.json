@@ -2,15 +2,15 @@
   "brand": "XITESTATUS",
   "ecosystem": "FRSEXITE // NAKUMA DIGITAL STUDIO",
   "timezone": "Asia/Jakarta",
-  "updatedAt": "2026-12-07T23:24:02.064Z",
+  "updatedAt": "2026-12-08T08:28:51.788Z",
   "summary": {
-    "overallStatus": "outage",
+    "overallStatus": "degraded",
     "totalServices": 4,
-    "operationalCount": 1,
-    "degradedCount": 1,
-    "outageCount": 2,
-    "avgUptimePct": 75,
-    "avgLatencyMs": 5946
+    "operationalCount": 0,
+    "degradedCount": 4,
+    "outageCount": 0,
+    "avgUptimePct": 83.34,
+    "avgLatencyMs": 3125
   },
   "services": [
     {
@@ -19,18 +19,18 @@
       "category": "Core Web",
       "description": "Interactive dark neon portfolio & ecosystem hub.",
       "current": {
-        "checkedAt": "2026-12-07T23:23:52.010Z",
-        "status": "operational",
+        "checkedAt": "2026-12-08T08:28:46.809Z",
+        "status": "degraded",
         "httpCode": 200,
-        "latencyMs": 873,
+        "latencyMs": 2222,
         "https": true,
-        "note": "OK"
+        "note": "High latency (2222ms)"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 713,
+        "avgLatencyMs": 1216,
         "minLatencyMs": 553,
-        "maxLatencyMs": 873
+        "maxLatencyMs": 2222
       },
       "history": [
         {
@@ -48,6 +48,14 @@
           "latencyMs": 873,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-08T08:28:46.809Z",
+          "status": "degraded",
+          "httpCode": 200,
+          "latencyMs": 2222,
+          "https": true,
+          "note": "High latency (2222ms)"
         }
       ]
     },
@@ -57,16 +65,16 @@
       "category": "Studio Platform",
       "description": "Photography & videography studio web platform, booking & client portal.",
       "current": {
-        "checkedAt": "2026-12-07T23:23:52.061Z",
-        "status": "outage",
-        "httpCode": 0,
-        "latencyMs": 10001,
+        "checkedAt": "2026-12-08T08:28:46.845Z",
+        "status": "degraded",
+        "httpCode": 200,
+        "latencyMs": 2682,
         "https": true,
-        "note": "Request timeout (>10000ms)"
+        "note": "High latency (2682ms)"
       },
       "stats": {
-        "uptimePct": 50,
-        "avgLatencyMs": 5071,
+        "uptimePct": 66.67,
+        "avgLatencyMs": 4274,
         "minLatencyMs": 140,
         "maxLatencyMs": 10001
       },
@@ -86,6 +94,14 @@
           "latencyMs": 10001,
           "https": true,
           "note": "Request timeout (>10000ms)"
+        },
+        {
+          "checkedAt": "2026-12-08T08:28:46.845Z",
+          "status": "degraded",
+          "httpCode": 200,
+          "latencyMs": 2682,
+          "https": true,
+          "note": "High latency (2682ms)"
         }
       ]
     },
@@ -95,16 +111,16 @@
       "category": "SaaS Platform",
       "description": "Multi-tenant client photo selection gallery platform.",
       "current": {
-        "checkedAt": "2026-12-07T23:23:52.062Z",
-        "status": "outage",
-        "httpCode": 0,
-        "latencyMs": 10001,
+        "checkedAt": "2026-12-08T08:28:46.846Z",
+        "status": "degraded",
+        "httpCode": 200,
+        "latencyMs": 4941,
         "https": true,
-        "note": "Request timeout (>10000ms)"
+        "note": "High latency (4941ms)"
       },
       "stats": {
-        "uptimePct": 50,
-        "avgLatencyMs": 5128,
+        "uptimePct": 66.67,
+        "avgLatencyMs": 5066,
         "minLatencyMs": 255,
         "maxLatencyMs": 10001
       },
@@ -124,6 +140,14 @@
           "latencyMs": 10001,
           "https": true,
           "note": "Request timeout (>10000ms)"
+        },
+        {
+          "checkedAt": "2026-12-08T08:28:46.846Z",
+          "status": "degraded",
+          "httpCode": 200,
+          "latencyMs": 4941,
+          "https": true,
+          "note": "High latency (4941ms)"
         }
       ]
     },
@@ -133,16 +157,16 @@
       "category": "Developer Hub",
       "description": "Primary developer profile & open-source release hub.",
       "current": {
-        "checkedAt": "2026-12-07T23:23:52.063Z",
+        "checkedAt": "2026-12-08T08:28:46.847Z",
         "status": "degraded",
         "httpCode": 200,
-        "latencyMs": 2910,
+        "latencyMs": 2655,
         "https": true,
-        "note": "High latency (2910ms)"
+        "note": "High latency (2655ms)"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 1783,
+        "avgLatencyMs": 2073,
         "minLatencyMs": 655,
         "maxLatencyMs": 2910
       },
@@ -162,11 +186,52 @@
           "latencyMs": 2910,
           "https": true,
           "note": "High latency (2910ms)"
+        },
+        {
+          "checkedAt": "2026-12-08T08:28:46.847Z",
+          "status": "degraded",
+          "httpCode": 200,
+          "latencyMs": 2655,
+          "https": true,
+          "note": "High latency (2655ms)"
         }
       ]
     }
   ],
   "incidents": [
+    {
+      "id": "xitelabs-saas-1796718531788",
+      "serviceId": "xitelabs-saas",
+      "serviceName": "XiteLabs SaaS",
+      "previousStatus": "outage",
+      "newStatus": "degraded",
+      "httpCode": 200,
+      "latencyMs": 4941,
+      "note": "High latency (4941ms)",
+      "timestamp": "2026-12-08T08:28:46.846Z"
+    },
+    {
+      "id": "luminous-foto-1796718531788",
+      "serviceId": "luminous-foto",
+      "serviceName": "Luminous Foto Studio",
+      "previousStatus": "outage",
+      "newStatus": "degraded",
+      "httpCode": 200,
+      "latencyMs": 2682,
+      "note": "High latency (2682ms)",
+      "timestamp": "2026-12-08T08:28:46.845Z"
+    },
+    {
+      "id": "frsexite-portfolio-1796718531788",
+      "serviceId": "frsexite-portfolio",
+      "serviceName": "FRSEXITE Portfolio",
+      "previousStatus": "operational",
+      "newStatus": "degraded",
+      "httpCode": 200,
+      "latencyMs": 2222,
+      "note": "High latency (2222ms)",
+      "timestamp": "2026-12-08T08:28:46.809Z"
+    },
     {
       "id": "github-profile-1796685842064",
       "serviceId": "github-profile",

@@ -2,15 +2,15 @@
   "brand": "XITESTATUS",
   "ecosystem": "FRSEXITE // NAKUMA DIGITAL STUDIO",
   "timezone": "Asia/Jakarta",
-  "updatedAt": "2026-12-19T07:02:48.375Z",
+  "updatedAt": "2026-12-19T13:11:04.873Z",
   "summary": {
-    "overallStatus": "operational",
+    "overallStatus": "degraded",
     "totalServices": 4,
-    "operationalCount": 4,
-    "degradedCount": 0,
+    "operationalCount": 1,
+    "degradedCount": 3,
     "outageCount": 0,
-    "avgUptimePct": 98.28,
-    "avgLatencyMs": 1177
+    "avgUptimePct": 98.34,
+    "avgLatencyMs": 2604
   },
   "services": [
     {
@@ -19,16 +19,16 @@
       "category": "Core Web",
       "description": "Interactive dark neon portfolio & ecosystem hub.",
       "current": {
-        "checkedAt": "2026-12-19T07:02:46.773Z",
+        "checkedAt": "2026-12-19T13:11:01.072Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 896,
+        "latencyMs": 546,
         "https": true,
         "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 804,
+        "avgLatencyMs": 795,
         "minLatencyMs": 533,
         "maxLatencyMs": 2222
       },
@@ -264,6 +264,14 @@
           "latencyMs": 896,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-19T13:11:01.072Z",
+          "status": "operational",
+          "httpCode": 200,
+          "latencyMs": 546,
+          "https": true,
+          "note": "OK"
         }
       ]
     },
@@ -273,16 +281,16 @@
       "category": "Studio Platform",
       "description": "Photography & videography studio web platform, booking & client portal.",
       "current": {
-        "checkedAt": "2026-12-19T07:02:46.800Z",
-        "status": "operational",
+        "checkedAt": "2026-12-19T13:11:01.098Z",
+        "status": "degraded",
         "httpCode": 200,
-        "latencyMs": 1201,
+        "latencyMs": 3174,
         "https": true,
-        "note": "OK"
+        "note": "High latency (3174ms)"
       },
       "stats": {
-        "uptimePct": 96.55,
-        "avgLatencyMs": 2627,
+        "uptimePct": 96.67,
+        "avgLatencyMs": 2645,
         "minLatencyMs": 140,
         "maxLatencyMs": 10001
       },
@@ -518,6 +526,14 @@
           "latencyMs": 1201,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-19T13:11:01.098Z",
+          "status": "degraded",
+          "httpCode": 200,
+          "latencyMs": 3174,
+          "https": true,
+          "note": "High latency (3174ms)"
         }
       ]
     },
@@ -527,16 +543,16 @@
       "category": "SaaS Platform",
       "description": "Multi-tenant client photo selection gallery platform.",
       "current": {
-        "checkedAt": "2026-12-19T07:02:46.801Z",
-        "status": "operational",
+        "checkedAt": "2026-12-19T13:11:01.099Z",
+        "status": "degraded",
         "httpCode": 200,
-        "latencyMs": 1574,
+        "latencyMs": 3773,
         "https": true,
-        "note": "OK"
+        "note": "High latency (3773ms)"
       },
       "stats": {
-        "uptimePct": 96.55,
-        "avgLatencyMs": 3481,
+        "uptimePct": 96.67,
+        "avgLatencyMs": 3491,
         "minLatencyMs": 255,
         "maxLatencyMs": 10001
       },
@@ -772,6 +788,14 @@
           "latencyMs": 1574,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-19T13:11:01.099Z",
+          "status": "degraded",
+          "httpCode": 200,
+          "latencyMs": 3773,
+          "https": true,
+          "note": "High latency (3773ms)"
         }
       ]
     },
@@ -781,16 +805,16 @@
       "category": "Developer Hub",
       "description": "Primary developer profile & open-source release hub.",
       "current": {
-        "checkedAt": "2026-12-19T07:02:46.801Z",
-        "status": "operational",
+        "checkedAt": "2026-12-19T13:11:01.100Z",
+        "status": "degraded",
         "httpCode": 200,
-        "latencyMs": 1037,
+        "latencyMs": 2921,
         "https": true,
-        "note": "OK"
+        "note": "High latency (2921ms)"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 2237,
+        "avgLatencyMs": 2260,
         "minLatencyMs": 655,
         "maxLatencyMs": 5061
       },
@@ -1026,11 +1050,52 @@
           "latencyMs": 1037,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-19T13:11:01.100Z",
+          "status": "degraded",
+          "httpCode": 200,
+          "latencyMs": 2921,
+          "https": true,
+          "note": "High latency (2921ms)"
         }
       ]
     }
   ],
   "incidents": [
+    {
+      "id": "github-profile-1797685864873",
+      "serviceId": "github-profile",
+      "serviceName": "Developer Hub",
+      "previousStatus": "operational",
+      "newStatus": "degraded",
+      "httpCode": 200,
+      "latencyMs": 2921,
+      "note": "High latency (2921ms)",
+      "timestamp": "2026-12-19T13:11:01.100Z"
+    },
+    {
+      "id": "xitelabs-saas-1797685864873",
+      "serviceId": "xitelabs-saas",
+      "serviceName": "XiteLabs SaaS",
+      "previousStatus": "operational",
+      "newStatus": "degraded",
+      "httpCode": 200,
+      "latencyMs": 3773,
+      "note": "High latency (3773ms)",
+      "timestamp": "2026-12-19T13:11:01.099Z"
+    },
+    {
+      "id": "luminous-foto-1797685864873",
+      "serviceId": "luminous-foto",
+      "serviceName": "Luminous Foto Studio",
+      "previousStatus": "operational",
+      "newStatus": "degraded",
+      "httpCode": 200,
+      "latencyMs": 3174,
+      "note": "High latency (3174ms)",
+      "timestamp": "2026-12-19T13:11:01.098Z"
+    },
     {
       "id": "luminous-foto-1797663768375",
       "serviceId": "luminous-foto",
@@ -1437,39 +1502,6 @@
       "latencyMs": 1434,
       "note": "OK",
       "timestamp": "2026-12-09T05:11:23.680Z"
-    },
-    {
-      "id": "frsexite-portfolio-1796762898031",
-      "serviceId": "frsexite-portfolio",
-      "serviceName": "FRSEXITE Portfolio",
-      "previousStatus": "degraded",
-      "newStatus": "operational",
-      "httpCode": 200,
-      "latencyMs": 687,
-      "note": "OK",
-      "timestamp": "2026-12-08T20:48:14.596Z"
-    },
-    {
-      "id": "xitelabs-saas-1796718531788",
-      "serviceId": "xitelabs-saas",
-      "serviceName": "XiteLabs SaaS",
-      "previousStatus": "outage",
-      "newStatus": "degraded",
-      "httpCode": 200,
-      "latencyMs": 4941,
-      "note": "High latency (4941ms)",
-      "timestamp": "2026-12-08T08:28:46.846Z"
-    },
-    {
-      "id": "luminous-foto-1796718531788",
-      "serviceId": "luminous-foto",
-      "serviceName": "Luminous Foto Studio",
-      "previousStatus": "outage",
-      "newStatus": "degraded",
-      "httpCode": 200,
-      "latencyMs": 2682,
-      "note": "High latency (2682ms)",
-      "timestamp": "2026-12-08T08:28:46.845Z"
     }
   ]
 }

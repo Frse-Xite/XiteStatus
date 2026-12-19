@@ -2,15 +2,15 @@
   "brand": "XITESTATUS",
   "ecosystem": "FRSEXITE // NAKUMA DIGITAL STUDIO",
   "timezone": "Asia/Jakarta",
-  "updatedAt": "2026-12-19T01:44:30.622Z",
+  "updatedAt": "2026-12-19T07:02:48.375Z",
   "summary": {
-    "overallStatus": "degraded",
+    "overallStatus": "operational",
     "totalServices": 4,
-    "operationalCount": 3,
-    "degradedCount": 1,
+    "operationalCount": 4,
+    "degradedCount": 0,
     "outageCount": 0,
-    "avgUptimePct": 98.22,
-    "avgLatencyMs": 1601
+    "avgUptimePct": 98.28,
+    "avgLatencyMs": 1177
   },
   "services": [
     {
@@ -19,16 +19,16 @@
       "category": "Core Web",
       "description": "Interactive dark neon portfolio & ecosystem hub.",
       "current": {
-        "checkedAt": "2026-12-19T01:44:27.963Z",
+        "checkedAt": "2026-12-19T07:02:46.773Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 696,
+        "latencyMs": 896,
         "https": true,
         "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 801,
+        "avgLatencyMs": 804,
         "minLatencyMs": 533,
         "maxLatencyMs": 2222
       },
@@ -256,6 +256,14 @@
           "latencyMs": 696,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-19T07:02:46.773Z",
+          "status": "operational",
+          "httpCode": 200,
+          "latencyMs": 896,
+          "https": true,
+          "note": "OK"
         }
       ]
     },
@@ -265,16 +273,16 @@
       "category": "Studio Platform",
       "description": "Photography & videography studio web platform, booking & client portal.",
       "current": {
-        "checkedAt": "2026-12-19T01:44:28.015Z",
-        "status": "degraded",
+        "checkedAt": "2026-12-19T07:02:46.800Z",
+        "status": "operational",
         "httpCode": 200,
-        "latencyMs": 2606,
+        "latencyMs": 1201,
         "https": true,
-        "note": "High latency (2606ms)"
+        "note": "OK"
       },
       "stats": {
-        "uptimePct": 96.43,
-        "avgLatencyMs": 2678,
+        "uptimePct": 96.55,
+        "avgLatencyMs": 2627,
         "minLatencyMs": 140,
         "maxLatencyMs": 10001
       },
@@ -502,6 +510,14 @@
           "latencyMs": 2606,
           "https": true,
           "note": "High latency (2606ms)"
+        },
+        {
+          "checkedAt": "2026-12-19T07:02:46.800Z",
+          "status": "operational",
+          "httpCode": 200,
+          "latencyMs": 1201,
+          "https": true,
+          "note": "OK"
         }
       ]
     },
@@ -511,16 +527,16 @@
       "category": "SaaS Platform",
       "description": "Multi-tenant client photo selection gallery platform.",
       "current": {
-        "checkedAt": "2026-12-19T01:44:28.016Z",
+        "checkedAt": "2026-12-19T07:02:46.801Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 1787,
+        "latencyMs": 1574,
         "https": true,
         "note": "OK"
       },
       "stats": {
-        "uptimePct": 96.43,
-        "avgLatencyMs": 3549,
+        "uptimePct": 96.55,
+        "avgLatencyMs": 3481,
         "minLatencyMs": 255,
         "maxLatencyMs": 10001
       },
@@ -748,6 +764,14 @@
           "latencyMs": 1787,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-19T07:02:46.801Z",
+          "status": "operational",
+          "httpCode": 200,
+          "latencyMs": 1574,
+          "https": true,
+          "note": "OK"
         }
       ]
     },
@@ -757,16 +781,16 @@
       "category": "Developer Hub",
       "description": "Primary developer profile & open-source release hub.",
       "current": {
-        "checkedAt": "2026-12-19T01:44:28.017Z",
+        "checkedAt": "2026-12-19T07:02:46.801Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 1313,
+        "latencyMs": 1037,
         "https": true,
         "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 2280,
+        "avgLatencyMs": 2237,
         "minLatencyMs": 655,
         "maxLatencyMs": 5061
       },
@@ -994,11 +1018,30 @@
           "latencyMs": 1313,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2026-12-19T07:02:46.801Z",
+          "status": "operational",
+          "httpCode": 200,
+          "latencyMs": 1037,
+          "https": true,
+          "note": "OK"
         }
       ]
     }
   ],
   "incidents": [
+    {
+      "id": "luminous-foto-1797663768375",
+      "serviceId": "luminous-foto",
+      "serviceName": "Luminous Foto Studio",
+      "previousStatus": "degraded",
+      "newStatus": "operational",
+      "httpCode": 200,
+      "latencyMs": 1201,
+      "note": "OK",
+      "timestamp": "2026-12-19T07:02:46.800Z"
+    },
     {
       "id": "github-profile-1797644670621",
       "serviceId": "github-profile",
@@ -1427,17 +1470,6 @@
       "latencyMs": 2682,
       "note": "High latency (2682ms)",
       "timestamp": "2026-12-08T08:28:46.845Z"
-    },
-    {
-      "id": "frsexite-portfolio-1796718531788",
-      "serviceId": "frsexite-portfolio",
-      "serviceName": "FRSEXITE Portfolio",
-      "previousStatus": "operational",
-      "newStatus": "degraded",
-      "httpCode": 200,
-      "latencyMs": 2222,
-      "note": "High latency (2222ms)",
-      "timestamp": "2026-12-08T08:28:46.809Z"
     }
   ]
 }

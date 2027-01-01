@@ -2,15 +2,15 @@
   "brand": "XITESTATUS",
   "ecosystem": "FRSEXITE // NAKUMA DIGITAL STUDIO",
   "timezone": "Asia/Jakarta",
-  "updatedAt": "2027-01-01T08:02:09.946Z",
+  "updatedAt": "2027-01-01T16:36:56.250Z",
   "summary": {
-    "overallStatus": "outage",
+    "overallStatus": "degraded",
     "totalServices": 4,
-    "operationalCount": 1,
-    "degradedCount": 2,
-    "outageCount": 1,
-    "avgUptimePct": 99.1,
-    "avgLatencyMs": 5892
+    "operationalCount": 3,
+    "degradedCount": 1,
+    "outageCount": 0,
+    "avgUptimePct": 99.11,
+    "avgLatencyMs": 1630
   },
   "services": [
     {
@@ -19,16 +19,16 @@
       "category": "Core Web",
       "description": "Interactive dark neon portfolio & ecosystem hub.",
       "current": {
-        "checkedAt": "2027-01-01T08:01:59.909Z",
+        "checkedAt": "2027-01-01T16:36:52.799Z",
         "status": "operational",
         "httpCode": 200,
-        "latencyMs": 934,
+        "latencyMs": 619,
         "https": true,
         "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 959,
+        "avgLatencyMs": 955,
         "minLatencyMs": 376,
         "maxLatencyMs": 3462
       },
@@ -696,6 +696,14 @@
           "latencyMs": 934,
           "https": true,
           "note": "OK"
+        },
+        {
+          "checkedAt": "2027-01-01T16:36:52.799Z",
+          "status": "operational",
+          "httpCode": 200,
+          "latencyMs": 619,
+          "https": true,
+          "note": "OK"
         }
       ]
     },
@@ -705,16 +713,16 @@
       "category": "Studio Platform",
       "description": "Photography & videography studio web platform, booking & client portal.",
       "current": {
-        "checkedAt": "2027-01-01T08:01:59.945Z",
-        "status": "outage",
-        "httpCode": 0,
-        "latencyMs": 10000,
+        "checkedAt": "2027-01-01T16:36:52.830Z",
+        "status": "operational",
+        "httpCode": 200,
+        "latencyMs": 1511,
         "https": true,
-        "note": "Request timeout (>10000ms)"
+        "note": "OK"
       },
       "stats": {
-        "uptimePct": 97.59,
-        "avgLatencyMs": 2814,
+        "uptimePct": 97.62,
+        "avgLatencyMs": 2798,
         "minLatencyMs": 140,
         "maxLatencyMs": 10001
       },
@@ -1382,6 +1390,14 @@
           "latencyMs": 10000,
           "https": true,
           "note": "Request timeout (>10000ms)"
+        },
+        {
+          "checkedAt": "2027-01-01T16:36:52.830Z",
+          "status": "operational",
+          "httpCode": 200,
+          "latencyMs": 1511,
+          "https": true,
+          "note": "OK"
         }
       ]
     },
@@ -1391,16 +1407,16 @@
       "category": "SaaS Platform",
       "description": "Multi-tenant client photo selection gallery platform.",
       "current": {
-        "checkedAt": "2027-01-01T08:01:59.946Z",
+        "checkedAt": "2027-01-01T16:36:52.831Z",
         "status": "degraded",
         "httpCode": 200,
-        "latencyMs": 9689,
+        "latencyMs": 3419,
         "https": true,
-        "note": "High latency (9689ms)"
+        "note": "High latency (3419ms)"
       },
       "stats": {
-        "uptimePct": 98.8,
-        "avgLatencyMs": 3509,
+        "uptimePct": 98.81,
+        "avgLatencyMs": 3508,
         "minLatencyMs": 255,
         "maxLatencyMs": 10001
       },
@@ -2068,6 +2084,14 @@
           "latencyMs": 9689,
           "https": true,
           "note": "High latency (9689ms)"
+        },
+        {
+          "checkedAt": "2027-01-01T16:36:52.831Z",
+          "status": "degraded",
+          "httpCode": 200,
+          "latencyMs": 3419,
+          "https": true,
+          "note": "High latency (3419ms)"
         }
       ]
     },
@@ -2077,16 +2101,16 @@
       "category": "Developer Hub",
       "description": "Primary developer profile & open-source release hub.",
       "current": {
-        "checkedAt": "2027-01-01T08:01:59.947Z",
-        "status": "degraded",
+        "checkedAt": "2027-01-01T16:36:52.832Z",
+        "status": "operational",
         "httpCode": 200,
-        "latencyMs": 2945,
+        "latencyMs": 971,
         "https": true,
-        "note": "High latency (2945ms)"
+        "note": "OK"
       },
       "stats": {
         "uptimePct": 100,
-        "avgLatencyMs": 2241,
+        "avgLatencyMs": 2226,
         "minLatencyMs": 655,
         "maxLatencyMs": 5061
       },
@@ -2754,11 +2778,41 @@
           "latencyMs": 2945,
           "https": true,
           "note": "High latency (2945ms)"
+        },
+        {
+          "checkedAt": "2027-01-01T16:36:52.832Z",
+          "status": "operational",
+          "httpCode": 200,
+          "latencyMs": 971,
+          "https": true,
+          "note": "OK"
         }
       ]
     }
   ],
   "incidents": [
+    {
+      "id": "github-profile-1798821416250",
+      "serviceId": "github-profile",
+      "serviceName": "Developer Hub",
+      "previousStatus": "degraded",
+      "newStatus": "operational",
+      "httpCode": 200,
+      "latencyMs": 971,
+      "note": "OK",
+      "timestamp": "2027-01-01T16:36:52.832Z"
+    },
+    {
+      "id": "luminous-foto-1798821416250",
+      "serviceId": "luminous-foto",
+      "serviceName": "Luminous Foto Studio",
+      "previousStatus": "outage",
+      "newStatus": "operational",
+      "httpCode": 200,
+      "latencyMs": 1511,
+      "note": "OK",
+      "timestamp": "2027-01-01T16:36:52.830Z"
+    },
     {
       "id": "luminous-foto-1798790529946",
       "serviceId": "luminous-foto",
@@ -3176,28 +3230,6 @@
       "latencyMs": 1048,
       "note": "OK",
       "timestamp": "2026-12-24T17:10:19.446Z"
-    },
-    {
-      "id": "luminous-foto-1798132223251",
-      "serviceId": "luminous-foto",
-      "serviceName": "Luminous Foto Studio",
-      "previousStatus": "degraded",
-      "newStatus": "operational",
-      "httpCode": 200,
-      "latencyMs": 791,
-      "note": "OK",
-      "timestamp": "2026-12-24T17:10:19.445Z"
-    },
-    {
-      "id": "github-profile-1798065609323",
-      "serviceId": "github-profile",
-      "serviceName": "Developer Hub",
-      "previousStatus": "operational",
-      "newStatus": "degraded",
-      "httpCode": 200,
-      "latencyMs": 2070,
-      "note": "High latency (2070ms)",
-      "timestamp": "2026-12-23T22:40:05.476Z"
     }
   ]
 }
